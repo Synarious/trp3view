@@ -9,7 +9,7 @@
 
     // Shared application state and the delegated action registry.
     // Every module reads/writes state through this single object.
-    TRP3.state = TRP3.state || { profile: {}, editMode: false, viewMode: 'ingame', fontSize: '1rem' };
+    TRP3.state = TRP3.state || { profile: {}, editMode: false, viewMode: 'ingame', fontSize: '1rem', hideOoc: false };
     TRP3.actions = TRP3.actions || {};
 
     TRP3.themes = {
@@ -31,14 +31,19 @@
         horde: { '--page-grad-center': '#360c0c', '--page-grad-edge': '#120303', '--panel-bg': '#260808', '--panel-border': '#000000', '--sidebar-bg': '#1c0505', '--text-primary': '#fad4d4', '--text-accent': '#ff2222', '--text-muted': '#cc8c8c', '--box-bg': '#0f0202', '--box-border': '#4a1515', '--box-hover': '#661e1e', '--about-bg': '#1c0505' }
     };
 
+    // Preset IDs and icons match Total RP 3's PSYCHO_PRESETS order.
     TRP3.defaults = {
-        "1": { leftName: "Chaotic", rightName: "Lawful", leftIcon: "achievement_bg_returnxflags_def_wsg", rightIcon: "spell_holy_blessingofstrength" },
-        "2": { leftName: "Forgiving", rightName: "Vindictive", leftIcon: "spell_holy_blessedrecovery", rightIcon: "ability_rogue_nervesofsteel" },
-        "3": { leftName: "Truthful", rightName: "Deceitful", leftIcon: "inv_misc_orb_03", rightIcon: "inv_misc_mask_02" },
-        "4": { leftName: "Gentle", rightName: "Brutal", leftIcon: "inv_misc_herb_01", rightIcon: "ability_warrior_decisivestrike" },
-        "5": { leftName: "Cautious", rightName: "Impulsive", leftIcon: "spell_nature_shamanrage", rightIcon: "spell_fire_incinerate" },
-        "6": { leftName: "Ascetic", rightName: "Bon vivant", leftIcon: "inv_misc_food_11", rightIcon: "inv_misc_food_08" },
-        "7": { leftName: "Valorous", rightName: "Spineless", leftIcon: "spell_holy_heroism", rightIcon: "ability_hunter_pet_turtle" }
+        "1": { leftName: "Chaotic", rightName: "Lawful", leftIcon: "ability_rogue_wrongfullyaccused", rightIcon: "ability_paladin_sanctifiedwrath" },
+        "2": { leftName: "Chaste", rightName: "Lustful", leftIcon: "inv_belt_27", rightIcon: "spell_shadow_summonsuccubus" },
+        "3": { leftName: "Forgiving", rightName: "Vindictive", leftIcon: "inv_rosebouquet01", rightIcon: "ability_hunter_snipershot" },
+        "4": { leftName: "Altruistic", rightName: "Selfish", leftIcon: "inv_misc_gift_02", rightIcon: "inv_misc_coin_02" },
+        "5": { leftName: "Truthful", rightName: "Deceitful", leftIcon: "inv_misc_toy_07", rightIcon: "ability_rogue_disguise" },
+        "6": { leftName: "Gentle", rightName: "Brutal", leftIcon: "inv_valentinescandysack", rightIcon: "ability_warrior_trauma" },
+        "7": { leftName: "Superstitious", rightName: "Rational", leftIcon: "spell_holy_holyguidance", rightIcon: "inv_gizmo_02" },
+        "8": { leftName: "Renegade", rightName: "Paragon", leftIcon: "ability_rogue_honoramongstthieves", rightIcon: "inv_misc_groupneedmore" },
+        "9": { leftName: "Cautious", rightName: "Impulsive", leftIcon: "spell_shadow_brainwash", rightIcon: "achievement_bg_captureflag_eos" },
+        "10": { leftName: "Ascetic", rightName: "Bon vivant", leftIcon: "inv_misc_food_pinenut", rightIcon: "inv_misc_food_99" },
+        "11": { leftName: "Valorous", rightName: "Spineless", leftIcon: "ability_paladin_beaconoflight", rightIcon: "ability_druid_cower" }
     };
 
     const KNOWN_CLASSES = ["death knight", "demon hunter", "druid", "evoker", "hunter", "mage", "monk", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"];

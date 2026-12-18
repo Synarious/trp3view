@@ -118,6 +118,29 @@ nav .trp-btn:hover, .primary-action:hover, #importBtn:hover { filter: brightness
 #igAbout.trp-about-ingame { background: #000; }
 #inGameModal > div > div:last-child { background: #000; }
 .section-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+/* IC / OOC status boxes. */
+.status-box {
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    border-left: 3px solid var(--text-accent);
+    border-radius: 7px;
+    padding: 10px 12px;
+}
+.status-box-ooc { border-left-color: #3fc7eb; }
+.status-box-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.status-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 9999px; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.status-badge-ic { color: var(--text-accent); background: rgba(219,183,115,.08); }
+.status-badge-ooc { color: #3fc7eb; background: rgba(63,199,235,.08); }
+.status-box-text { margin: 0; color: var(--text-primary); font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.status-box-text:empty::before { content: "Not set"; color: var(--text-muted); font-style: italic; }
+.status-toggle { padding: 3px 8px; border: 1px solid var(--box-border); border-radius: 9999px; background: transparent; color: var(--text-muted); font-size: 9px; font-weight: 600; letter-spacing: .04em; text-transform: none; line-height: 1.4; transition: background .15s, border-color .15s, color .15s; }
+.status-toggle:hover { color: var(--text-primary); background: var(--box-hover); }
+.status-toggle[aria-pressed="true"] { color: var(--text-accent); border-color: var(--text-accent); background: var(--box-bg); }
+.ig-status-box { background: rgba(0,0,0,.35); border: 1px solid #3a2517; border-left: 3px solid #f8b700; border-radius: 4px; padding: 8px 10px; }
+.ig-status-box.ig-status-ooc { border-left-color: #3fc7eb; }
+.ig-status-label { display: block; color: #f8b700; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ig-status-box.ig-status-ooc .ig-status-label { color: #3fc7eb; }
+.ig-status-text { margin-top: 3px; color: #e2d5c5; font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* A stable print composition, independent of browser width or UI controls. */
 #outputArea.png-export {
     display: grid !important;

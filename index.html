@@ -388,6 +388,25 @@
                     </div>
                 </div>
 
+                <!-- IC / OOC Status -->
+                <div class="wow-panel p-5 hidden" id="statusContainer">
+                    <h4 class="text-xs font-bold text-[#e6cc80] border-b border-box pb-1.5 uppercase tracking-wider mb-4 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-2"><svg class="section-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 15h5"/></svg> Character Status</span>
+                        <button type="button" data-action="toggle-ooc" id="oocToggleBtn" data-export-ignore="true" aria-pressed="false" class="status-toggle hidden" title="Hide OOC information">Hide OOC</button>
+                    </h4>
+                    <div class="flex flex-col gap-3">
+                        <div id="currentlyBox" class="status-box hidden">
+                            <div class="status-box-header"><span class="status-badge status-badge-ic">IC</span><span>Currently</span></div>
+                            <p id="outCurrently" class="status-box-text editable-text" data-idx="-1"></p>
+                        </div>
+                        <div id="oocBox" class="status-box status-box-ooc hidden">
+                            <div class="status-box-header"><span class="status-badge status-badge-ooc">OOC</span><span>Other information</span></div>
+                            <p id="outOoc" class="status-box-text editable-text" data-idx="-1"></p>
+                        </div>
+                        <p id="oocHiddenNote" class="text-xs text-muted italic hidden">OOC information hidden.</p>
+                    </div>
+                </div>
+
                 <!-- Personality Traits -->
                 <div class="wow-panel p-5 hidden" id="personalityContainer">
                     <h4 class="text-xs font-bold text-[#e6cc80] border-b border-box pb-1.5 uppercase tracking-wider mb-4 flex items-center gap-2">
@@ -442,6 +461,7 @@
                 <div class="flex-grow overflow-y-auto custom-scrollbar p-4 relative z-10 space-y-6">
                     <div id="igAttributes" class="space-y-2"></div>
                     <div id="igTraits" class="space-y-2"></div>
+                    <div id="igStatus" class="space-y-2 hidden"></div>
                 </div>
             </div>
 

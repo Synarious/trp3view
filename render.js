@@ -279,22 +279,53 @@
                     </div>`).join('');
         }
 
+        const statusContainer = document.getElementById('statusContainer');
+        const currentlyBox = document.getElementById('currentlyBox');
+        const oocBox = document.getElementById('oocBox');
+        const outCurrently = document.getElementById('outCurrently');
+        const outOoc = document.getElementById('outOoc');
+        const oocToggle = document.getElementById('oocToggleBtn');
+        const oocHiddenNote = document.getElementById('oocHiddenNote');
+        if (statusContainer && currentlyBox && oocBox && outCurrently && outOoc) {
+            const hasCurrently = Boolean(p.currently && p.currently.trim());
+            const hasOoc = Boolean(p.ooc && p.ooc.trim());
+            const hideOoc = Boolean(TRP3.state.hideOoc);
+            outCurrently.textContent = p.currently || "";
+            outCurrently.setAttribute('data-idx', p._meta.currentlyIdx ?? "-1");
+            outOoc.textContent = p.ooc || "";
+            outOoc.setAttribute('data-idx', p._meta.oocIdx ?? "-1");
+            currentlyBox.classList.toggle('hidden', !hasCurrently);
+            oocBox.classList.toggle('hidden', !hasOoc || hideOoc);
+            oocHiddenNote?.classList.toggle('hidden', !(hasOoc && hideOoc));
+            oocToggle?.classList.toggle('hidden', !hasOoc);
+            if (oocToggle) {
+                oocToggle.setAttribute('aria-pressed', String(hideOoc));
+                oocToggle.textContent = hideOoc ? 'Show OOC' : 'Hide OOC';
+                oocToggle.title = hideOoc ? 'Show OOC information' : 'Hide OOC information';
+            }
+            statusContainer.classList.toggle('hidden', !(hasCurrently || hasOoc));
+        }
+
         const pContainer = document.getElementById('personalityContainer');
         const pOutput = document.getElementById('outPersonality');
         if (pOutput && pContainer) {
             pOutput.innerHTML = p.personality.map(pTrait => {
-                const percent = TRP3.personalityPercent(pTrait.value);
+                const percent = TRP3.personalityPercent(pTrait.value, pTrait.maxValue);
+                const leftColor = pTrait.leftColor ? `color: ${pTrait.leftColor};` : '';
+                const rightColor = pTrait.rightColor ? `color: ${pTrait.rightColor};` : '';
+                const leftBarColor = pTrait.leftColor ? `background: ${pTrait.leftColor};` : '';
+                const rightBarColor = pTrait.rightColor ? `background: ${pTrait.rightColor};` : '';
                 return `
                         <div class="flex items-center w-full gap-1.5 py-1">
-                            <span class="text-xs text-yellow-500 flex-1 text-right font-medium leading-normal break-words editable-text" data-idx="${pTrait.leftNameIdx}">${esc(pTrait.leftName)}</span>
+                            <span class="text-xs text-yellow-500 flex-1 text-right font-medium leading-normal break-words editable-text" data-idx="${pTrait.leftNameIdx}" style="${leftColor}">${esc(pTrait.leftName)}</span>
                             <img crossorigin="anonymous" src="${TRP3.getIconUrl(pTrait.leftIcon)}" class="w-5 h-5 rounded border border-panel shadow flex-shrink-0 editable-icon" data-idx="${pTrait.lIcIdx}">
                             <div class="w-16 sm:w-24 flex h-2.5 rounded-sm overflow-hidden relative border border-panel shadow-inner bg-black flex-shrink-0 cursor-pointer">
-                                <div class="bg-gradient-to-r from-yellow-700 to-yellow-500 h-full" style="width: ${percent}%"></div>
-                                <div class="bg-gradient-to-r from-blue-700 to-blue-500 h-full" style="width: ${100 - percent}%"></div>
+                                <div class="bg-gradient-to-r from-yellow-700 to-yellow-500 h-full" style="width: ${percent}%; ${leftBarColor}"></div>
+                                <div class="bg-gradient-to-r from-blue-700 to-blue-500 h-full" style="width: ${100 - percent}%; ${rightBarColor}"></div>
                                 <div class="absolute top-0 bottom-0 w-[2px] bg-white shadow left-0" style="margin-left: ${percent}%"></div>
                             </div>
                             <img crossorigin="anonymous" src="${TRP3.getIconUrl(pTrait.rightIcon)}" class="w-5 h-5 rounded border border-panel shadow flex-shrink-0 editable-icon" data-idx="${pTrait.rIcIdx}">
-                            <span class="text-xs text-[#3fc7eb] flex-1 text-left font-medium leading-normal break-words editable-text" data-idx="${pTrait.rightNameIdx}">${esc(pTrait.rightName)}</span>
+                            <span class="text-xs text-[#3fc7eb] flex-1 text-left font-medium leading-normal break-words editable-text" data-idx="${pTrait.rightNameIdx}" style="${rightColor}">${esc(pTrait.rightName)}</span>
                         </div>`;
             }).join('');
             pContainer.classList.toggle('hidden', p.personality.length === 0);
@@ -340,6 +371,27 @@
                             <span class="block text-xs font-medium text-[#c7b299] mt-0.5">${esc(trait.text)}</span>
                         </div>
                     </div>`).join('');
+        }
+
+        const igStatus = document.getElementById('igStatus');
+        if (igStatus) {
+            const statusBoxes = [];
+            if (p.currently && p.currently.trim()) {
+                statusBoxes.push(`
+                    <div class="ig-status-box">
+                        <span class="ig-status-label">IC · Currently</span>
+                        <div class="ig-status-text">${esc(p.currently)}</div>
+                    </div>`);
+            }
+            if (p.ooc && p.ooc.trim() && !TRP3.state.hideOoc) {
+                statusBoxes.push(`
+                    <div class="ig-status-box ig-status-ooc">
+                        <span class="ig-status-label">OOC · Other information</span>
+                        <div class="ig-status-text">${esc(p.ooc)}</div>
+                    </div>`);
+            }
+            igStatus.innerHTML = statusBoxes.join('');
+            igStatus.classList.toggle('hidden', statusBoxes.length === 0);
         }
 
         const igAbout = document.getElementById('igAbout');
@@ -474,6 +526,10 @@
     TRP3.actions['open-ingame'] = openInGameView;
     TRP3.actions['close-ingame'] = closeInGameView;
     TRP3.actions['toggle-edit'] = toggleEditMode;
+    TRP3.actions['toggle-ooc'] = () => {
+        TRP3.state.hideOoc = !TRP3.state.hideOoc;
+        renderProfile();
+    };
     TRP3.actions['switch-view'] = (el) => switchViewMode(el.getAttribute('data-view'));
     TRP3.actions['history-load'] = (el) => TRP3.app.loadHistory(Number(el.getAttribute('data-index')));
     TRP3.actions['history-view'] = (el) => viewHistoryString(Number(el.getAttribute('data-index')));

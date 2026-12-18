@@ -159,10 +159,18 @@
             md += `\n`;
         }
 
+        if (p.currently) {
+            md += `## Currently (IC)\n${p.currently}\n\n`;
+        }
+
+        if (p.ooc && !TRP3.state.hideOoc) {
+            md += `## Other Information (OOC)\n${p.ooc}\n\n`;
+        }
+
         if (p.personality.length > 0) {
             md += `## Personality\n`;
             p.personality.forEach(pTrait => {
-                const idx = Math.max(0, Math.min(9, Math.round((TRP3.personalityPercent(pTrait.value) / 100) * 9)));
+                const idx = Math.max(0, Math.min(9, Math.round((TRP3.personalityPercent(pTrait.value, pTrait.maxValue) / 100) * 9)));
                 const barParts = [];
                 for (let j = 0; j < 10; j++) barParts.push(j === idx ? "[x]" : "-");
                 md += `- ${pTrait.leftName}   < ${barParts.join(" ")} >   ${pTrait.rightName}\n`;
